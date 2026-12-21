@@ -106,6 +106,11 @@
       background: #f8fafc;
     }
   </style>
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#003B47">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./balsons-ent-suite.css">
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="print-surface"></div>
@@ -1681,157 +1686,6 @@
     });
   </script>
 
-<!-- BALSONS Enterprise Session Guard & Floating Control Dock (gate) -->
-<style id="balsons-ent-dock-style">
-  #balsons-ent-dock {
-    position: fixed;
-    right: 14px;
-    bottom: 14px;
-    z-index: 2147483640;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 8px 6px 12px;
-    background: rgba(0, 59, 71, 0.94);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(3, 150, 175, 0.55);
-    border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(0, 22, 28, 0.34);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 11.5px;
-    line-height: 1;
-    color: #fff;
-    user-select: none;
-  }
-  #balsons-ent-dock .bed-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
-    flex-shrink: 0;
-  }
-  #balsons-ent-dock .bed-role {
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: #e6f7fa;
-    white-space: nowrap;
-    padding-right: 4px;
-  }
-  #balsons-ent-dock a,
-  #balsons-ent-dock button {
-    appearance: none;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.10);
-    color: #fff;
-    text-decoration: none;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  #balsons-ent-dock a:hover,
-  #balsons-ent-dock button:hover {
-    background: #0396AF;
-    border-color: #0396AF;
-  }
-  #balsons-ent-dock .bed-lock {
-    background: #E74445;
-    border-color: #E74445;
-  }
-  #balsons-ent-dock .bed-lock:hover {
-    background: #c83233;
-    border-color: #c83233;
-  }
-  #balsons-ent-dock .bed-admin {
-    display: none;
-    background: rgba(3, 150, 175, 0.28);
-    border-color: #0396AF;
-  }
-  @media (max-width: 640px) {
-    #balsons-ent-dock {
-      right: 10px;
-      bottom: 68px;
-      padding: 5px 6px 5px 10px;
-      gap: 4px;
-      font-size: 10.5px;
-    }
-    #balsons-ent-dock a,
-    #balsons-ent-dock button {
-      padding: 4px 8px;
-      font-size: 10.5px;
-    }
-    #balsons-ent-dock .bed-role-full {
-      display: none;
-    }
-  }
-  @media print {
-    #balsons-ent-dock {
-      display: none !important;
-    }
-  }
-</style>
-<div id="balsons-ent-dock" aria-label="BALSONS Session Controls">
-  <span class="bed-dot" aria-hidden="true"></span>
-  <span class="bed-role" id="bed-role-label">Main Gate<span class="bed-role-full"> &bull; Isolated</span></span>
-  <a id="bed-admin-btn" class="bed-admin" href="./index.html#admin">&larr; Admin</a>
-  <a href="https://drive.google.com/drive/folders/1Xy3SPCOCBI4ETTaWz6WPokow7360hoon" target="_blank" rel="noopener noreferrer">Gate Vault &#8599;</a>
-  <button type="button" id="bed-lock-btn" class="bed-lock">Lock</button>
-</div>
-<script id="balsons-ent-guard-js">
-(function() {
-  var SKEY = 'balsons_session_v4';
-  var ALLOWED = ["gate","admin"];
-  var isLocalPreview = false;
-  var sess = null;
-  try {
-    var raw = localStorage.getItem(SKEY);
-    if (raw) sess = JSON.parse(raw);
-  } catch (e) {}
-
-  if (!sess || !sess.role || ALLOWED.indexOf(sess.role) === -1) {
-    try { localStorage.removeItem(SKEY); } catch (e) {}
-    window.location.replace('./index.html');
-    return;
-  }
-
-  var roleEl = document.getElementById('bed-role-label');
-  var adminBtn = document.getElementById('bed-admin-btn');
-  if (sess.role === 'admin') {
-    if (adminBtn) adminBtn.style.display = 'inline-block';
-    if (roleEl) roleEl.innerHTML = 'Admin &rarr; Main Gate';
-  }
-
-  function lockNow() {
-    try { localStorage.removeItem(SKEY); } catch (e) {}
-    window.location.replace('./index.html');
-  }
-
-  var lockBtn = document.getElementById('bed-lock-btn');
-  if (lockBtn) lockBtn.addEventListener('click', lockNow);
-
-  var idleMs = Math.max(2, Number(sess.idleMin || 15)) * 60 * 1000;
-  var lastActive = Date.now();
-  function bump() {
-    lastActive = Date.now();
-    try {
-      sess.lastActive = lastActive;
-      localStorage.setItem(SKEY, JSON.stringify(sess));
-    } catch (e) {}
-  }
-  ['click', 'keydown', 'mousemove', 'touchstart', 'scroll'].forEach(function(ev) {
-    window.addEventListener(ev, bump, { passive: true });
-  });
-  setInterval(function() {
-    if (Date.now() - lastActive > idleMs) lockNow();
-  }, 15000);
-})();
-</script>
-
+<script src="./balsons-ent-suite.js" data-balsons-module="gate" data-balsons-label="Main Gate"></script>
 </body>
 </html>

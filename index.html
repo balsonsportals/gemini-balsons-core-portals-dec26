@@ -321,6 +321,11 @@
     @page { margin: 6mm; }
   }
 </style>
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#003B47">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./balsons-ent-suite.css">
 </head>
 <body>
 
@@ -446,6 +451,12 @@
           <a href="./hr.html" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">&#128101; Open HR Manager Portal &#8599;</a>
           <a href="./gate.html" class="btn btn-dark" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">&#128682; Open Main Gate Portal &#8599;</a>
           <a href="./store.html" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:#0f766e;border-color:#0f766e;">&#128230; Open Store Manager Portal v2.0 &#8599;</a>
+        </div>
+        <div class="btn-row" style="flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed #cbdce1;">
+          <button type="button" class="btn btn-dark" onclick="window.__balsonsOpenQR && window.__balsonsOpenQR()">&#128247; Universal QR Scanner</button>
+          <button type="button" class="btn btn-primary" onclick="window.__balsonsOpenCam && window.__balsonsOpenCam()">&#128248; Camera &rarr; Drive Vault</button>
+          <button type="button" class="btn btn-dark" onclick="window.__balsonsOpenSign && window.__balsonsOpenSign()">&#9997; Digital Sign-Off Pad</button>
+          <button type="button" class="btn btn-primary" style="background:#0f766e;border-color:#0f766e;" onclick="window.__balsonsOpenBridge && window.__balsonsOpenBridge()">&#128279; Bridge &bull; Expiry Radar &bull; Server Auth</button>
         </div>
       </div>
 
@@ -1300,6 +1311,7 @@ window.addEventListener('error', function(e) {
 
     buildNav();
     startIdleTimer();
+    if (typeof window.__balsonsMountDock === 'function') window.__balsonsMountDock();
     const tabs = NAV_BY_ROLE[currentRole];
     switchPanel(tabs[0].id);
     renderAll();
@@ -2255,5 +2267,7 @@ window.addEventListener('error', function(e) {
 })();
 </script>
 
+
+<script src="./balsons-ent-suite.js" data-balsons-module="index" data-balsons-label="Admin"></script>
 </body>
 </html>
