@@ -1,33 +1,33 @@
-# BALSONS Enterprise Command Portal (JTRWF Project) — v2 Security & Isolated DBs
+# BALSONS Enterprise Command Portal — Exact-View Multi-Portal Suite (JTRWF Project)
 
-Unified portal combining **Admin** and **3 strictly isolated Portal Managers** with 4-digit PIN login.
+This GitHub Pages bundle combines **Admin Command Center + all 3 exact original portals** behind a unified 4-digit PIN login with strict role isolation, idle auto-lock, and role-scoped Google Drive Document Vault links.
 
-## Database Architecture (Same Existing DBs + NEW Admin DB)
-| Role | Database Linked | Sync Protocol | Default PIN |
-|---|---|---|---|
-| **Admin** | **NEW Admin Master DB** (`BALSONS_Admin_DB_Code.gs`) | `syncAdmin` / `getAdmin` | `1111` |
-| **HR Manager** | Existing HR Google Sheet | `syncAll` / `getAll` | `2222` |
-| **Main Gate Manager** | Existing Main Gate Google Sheet (`BALSONS_MainGate_Code.gs`) | `syncAll` / `getAll` | `3333` |
-| **Store Manager** | Existing Store Google Sheet (`15deSi77gih7C749HtdD3ODhVoNDJ2DSJV5KyvvdX1RY`) | `push` (compatible with existing `Code.gs`) | `4444` |
+## Files Included
+- `index.html` — 4-Digit PIN Login Screen + Admin Executive Command Center + DBs & Security + All-in-One Document Vault (all 8 live Drive folders)
+- `hr.html` — Exact original **HR Manager & Employee Registration Portal** (uses existing `balsons_hr_portal_v2` storage & existing HR Google Sheet)
+- `gate.html` — Exact original **Main Gate Material & Equipment Entry Portal** (uses existing `balsons_gate_entry_v1` storage & existing Main Gate Google Sheet)
+- `store.html` — Exact original **Store Manager Enterprise Portal v2.0** (uses existing `balsons_store_portal_v2` storage & existing Store Google Sheet)
+- `.nojekyll` — Ensures clean static hosting on GitHub Pages
 
-> Change all 4 default PINs immediately in **Admin → DBs & Security**.
+## Default 4-Digit PINs (Change immediately in Admin -> DBs & Security)
+- **Admin**: `1111` (Full Command Center + 1-click access to HR, Main Gate, Store + all 4 Vault folders)
+- **HR Manager**: `2222` (Routes directly to `hr.html` + HR Vault only)
+- **Main Gate Manager**: `3333` (Routes directly to `gate.html` + Gate Vault only)
+- **Store Manager**: `4444` (Routes directly to `store.html` + Store Vault only)
 
-## Data Security Between Portals
-- Separate browser storage namespaces per DB (`balsons_admin_db_v3`, `balsons_hr_db_v3`, `balsons_gate_db_v3`, `balsons_store_db_v3`).
-- Least-privilege integration bridge (`balsons_bridge_v3`):
-  - **HR → Store**: strictly `{ id, name, dept }` (zero salaries, Aadhaar, bank accounts, or medical/police records).
-  - **Store → Main Gate**: strictly `{ code, name, cat, unit, qty, tpiDue }` (zero issuance ledger).
-  - **Main Gate → Store**: atomic `IN/OUT` stock delta queue applied cleanly in Store.
-- SHA-256 PIN hashing, 5-attempt 30s brute-force lockout, configurable idle auto-lock (default 15 min), runtime `requireRole()` guards, and optional shared secret keys per DB endpoint.
+## Security Features
+- Same-origin session guard (`balsons_session_v4`) blocks direct access to `hr.html`, `gate.html`, or `store.html` without a valid login.
+- 5 failed PIN attempts trigger a 30-second lockout per role.
+- Configurable idle auto-lock (default 15 minutes) automatically locks any open portal.
+- Compact floating dock (`Vault`, `Lock`, and `← Admin` for Admin only) never shifts original portal headers and hides automatically when printing.
 
-## All-in-One Document Vault
-Uses the same Google Drive root folder (`https://drive.google.com/drive/folders/1DKZvEsFb7jUEyeIllbake9PQszGro4Jc`) split into 4 role-scoped folders:
-- **Admin**: sees all 4 folders (`HR`, `Main Gate`, `Store`, `Admin`).
-- **HR Manager**: `HR` folder only.
-- **Main Gate Manager**: `Main Gate` folder only.
-- **Store Manager**: `Store` folder only.
+## Live Google Drive Document Vaults
+- **HR Vault (Root)**: https://drive.google.com/drive/folders/1DKZvEsFb7jUEyeIllbake9PQszGro4Jc
+- **Main Gate Vault**: https://drive.google.com/drive/folders/1Xy3SPCOCBI4ETTaWz6WPokow7360hoon
+- **Store Vault**: https://drive.google.com/drive/folders/1Mg-bu4jQPluQyGIuDdmogFmae_bC01Og
+- **Admin Master Vault**: https://drive.google.com/drive/folders/1VxoCMeoh-jGh4fPIN5rnoUGrgqfPbGiC
 
-## Deployment
-1. Upload `index.html`, `.nojekyll`, and `README.md` to your GitHub repo and enable **Settings → Pages → main / root**.
-2. Create a **new** blank Google Sheet for Admin → **Extensions → Apps Script**, paste `BALSONS_Admin_DB_Code.gs`, and deploy as Web app (`Execute as: Me`, `Who has access: Anyone`).
-3. Log in as **Admin** (`1111`) → **DBs & Security**, paste the **new Admin DB URL** plus your **existing HR, Main Gate, and Store Web App URLs**, and click **Save Database Settings**.
+## Deployment (GitHub Pages)
+1. Upload all files from this ZIP to the root of your GitHub repository.
+2. Open **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main` / `/root`)**.
+3. Open your published URL — each user logs in with their 4-digit PIN and sees their exact original portal view.

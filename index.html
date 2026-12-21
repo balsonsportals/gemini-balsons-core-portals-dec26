@@ -439,6 +439,16 @@
         </div>
       </div>
 
+      <div class="card" id="adm-exact-launchers" style="border-left:4px solid var(--brand,#0396AF);">
+        <h3 style="margin-top:0;">Open Exact Original Manager Portals (Admin View)</h3>
+        <p style="font-size:12.5px;color:#4b6068;margin:4px 0 12px;">Each Manager login opens their <b>exact original portal</b> directly. As Admin, you can open any module below with a floating <b>&larr; Admin</b> return button.</p>
+        <div class="btn-row" style="flex-wrap:wrap;gap:10px;">
+          <a href="./hr.html" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">&#128101; Open HR Manager Portal &#8599;</a>
+          <a href="./gate.html" class="btn btn-dark" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">&#128682; Open Main Gate Portal &#8599;</a>
+          <a href="./store.html" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:#0f766e;border-color:#0f766e;">&#128230; Open Store Manager Portal v2.0 &#8599;</a>
+        </div>
+      </div>
+
       <div class="card">
         <h3>Database Isolation &amp; Connection Matrix</h3>
         <div class="grid-4" id="adm-db-matrix"></div>
@@ -1227,6 +1237,7 @@ window.addEventListener('error', function(e) {
   function logout(msg) {
     if (qrScanner) { try { qrScanner.stop(); } catch (e) {} }
     if (currentRole) logAudit('LOGOUT', ROLE_LABELS[currentRole] + ' locked portal');
+    try { localStorage.removeItem('balsons_session_v4'); } catch (e) {}
     currentRole = null;
     stopIdleTimer();
     document.getElementById('app-shell').style.display = 'none';
@@ -1265,6 +1276,19 @@ window.addEventListener('error', function(e) {
   };
 
   function openAppForRole() {
+    try {
+      localStorage.setItem('balsons_session_v4', JSON.stringify({
+        role: currentRole,
+        loginAt: Date.now(),
+        lastActive: Date.now(),
+        idleMin: (adminDB && adminDB.idleMin) ? Number(adminDB.idleMin) : 15
+      }));
+    } catch (e) {}
+    const EXACT_ROUTES = { hr: './hr.html', gate: './gate.html', store: './store.html' };
+    if (EXACT_ROUTES[currentRole] && window.location.protocol !== 'about:' && !window.location.href.includes('srcdoc')) {
+      window.location.href = EXACT_ROUTES[currentRole];
+      return;
+    }
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-shell').style.display = 'flex';
     document.getElementById('role-badge').textContent = ROLE_LABELS[currentRole];
@@ -1280,6 +1304,11 @@ window.addEventListener('error', function(e) {
     switchPanel(tabs[0].id);
     renderAll();
   }
+
+  window.__balsonsRestoreAdmin = function() {
+    currentRole = 'admin';
+    openAppForRole();
+  };
 
   function buildNav() {
     const tabs = NAV_BY_ROLE[currentRole] || [];
@@ -2168,5 +2197,63 @@ window.addEventListener('error', function(e) {
   });
 })();
 </script>
+
+<script id="balsons-exact-router-init">
+(function() {
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      var raw = localStorage.getItem('balsons_session_v4');
+      var sess = raw ? JSON.parse(raw) : null;
+      if (sess && sess.role === 'admin' && window.location.hash === '#admin') {
+        var idleMs = Math.max(2, Number(sess.idleMin || 15)) * 60 * 1000;
+        if (!sess.lastActive || (Date.now() - sess.lastActive) <= idleMs) {
+          // Safely invoke admin session restore after main script initializes
+          setTimeout(function() {
+            if (typeof window.__balsonsRestoreAdmin === 'function') {
+              window.__balsonsRestoreAdmin();
+            }
+          }, 40);
+        }
+      }
+      // Patch Admin KPIs live from authentic original portal storage keys when present
+      window.__balsonsSyncExactKPIs = function() {
+        try {
+          var hrRaw = localStorage.getItem('balsons_hr_portal_v2');
+          if (hrRaw) {
+            var hd = JSON.parse(hrRaw);
+            var emps = Array.isArray(hd.employees) ? hd.employees.length : (Array.isArray(hd) ? hd.length : null);
+            if (emps !== null) {
+              var el = document.getElementById('adm-k-emp');
+              if (el) el.textContent = String(emps);
+            }
+          }
+          var gRaw = localStorage.getItem('balsons_gate_entry_v1');
+          if (gRaw) {
+            var gd = JSON.parse(gRaw);
+            var chls = Array.isArray(gd.challans) ? gd.challans.filter(function(c){ return String(c.status||'').toLowerCase() !== 'closed'; }).length : null;
+            if (chls !== null) {
+              var gl = document.getElementById('adm-k-chl');
+              if (gl) gl.textContent = String(chls);
+            }
+          }
+          var sRaw = localStorage.getItem('balsons_store_portal_v2');
+          if (sRaw) {
+            var sd = JSON.parse(sRaw);
+            if (Array.isArray(sd.tools)) {
+              var qty = sd.tools.reduce(function(sum, t){ return sum + (Number(t.qty || t.availableQty || t.stock || 0) || 0); }, 0);
+              var sl = document.getElementById('adm-k-store');
+              if (sl && qty > 0) sl.textContent = String(qty);
+            }
+          }
+        } catch (e) {}
+      };
+      setTimeout(window.__balsonsSyncExactKPIs, 120);
+      var btnRef = document.getElementById('btn-admin-refresh');
+      if (btnRef) btnRef.addEventListener('click', function() { setTimeout(window.__balsonsSyncExactKPIs, 60); });
+    } catch (e) {}
+  });
+})();
+</script>
+
 </body>
 </html>
