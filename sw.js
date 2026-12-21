@@ -1,5 +1,5 @@
 /* BALSONS Enterprise Portal — Offline-Ready Service Worker (v3.0) */
-const CACHE_NAME = 'balsons-ent-v3.0';
+const CACHE_NAME = 'balsons-ent-v3.2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const CORE_ASSETS = [
   './store.html',
   './balsons-ent-suite.css',
   './balsons-ent-suite.js',
+  './balsons-admin-dossier.css',
+  './balsons-admin-dossier.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'

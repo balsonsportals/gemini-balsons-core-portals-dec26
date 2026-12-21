@@ -326,6 +326,7 @@
 <meta name="theme-color" content="#003B47">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <link rel="stylesheet" href="./balsons-ent-suite.css">
+<link rel="stylesheet" href="./balsons-admin-dossier.css">
 </head>
 <body>
 
@@ -444,21 +445,92 @@
         </div>
       </div>
 
-      <div class="card" id="adm-exact-launchers" style="border-left:4px solid var(--brand,#0396AF);">
-        <h3 style="margin-top:0;">Open Exact Original Manager Portals (Admin View)</h3>
-        <p style="font-size:12.5px;color:#4b6068;margin:4px 0 12px;">Each Manager login opens their <b>exact original portal</b> directly. As Admin, you can open any module below with a floating <b>&larr; Admin</b> return button.</p>
-        <div class="btn-row" style="flex-wrap:wrap;gap:10px;">
-          <a href="./hr.html" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">&#128101; Open HR Manager Portal &#8599;</a>
-          <a href="./gate.html" class="btn btn-dark" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">&#128682; Open Main Gate Portal &#8599;</a>
-          <a href="./store.html" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:#0f766e;border-color:#0f766e;">&#128230; Open Store Manager Portal v2.0 &#8599;</a>
+      <div class="adm-launch-wrap" id="adm-exact-launchers">
+        <div class="adm-launch-head">
+          <h3>&#9889; Exact Original Manager Portals <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e6f5f8;color:#0369a1;">Admin View</span></h3>
+          <span class="sub">Single-shift, single-manager per dept &bull; Floating <b>&larr; Admin</b> return dock inside every portal</span>
         </div>
-        <div class="btn-row" style="flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed #cbdce1;">
-          <button type="button" class="btn btn-dark" onclick="window.__balsonsOpenQR && window.__balsonsOpenQR()">&#128247; Universal QR Scanner</button>
-          <button type="button" class="btn btn-primary" onclick="window.__balsonsOpenCam && window.__balsonsOpenCam()">&#128248; Camera &rarr; Drive Vault</button>
-          <button type="button" class="btn btn-dark" onclick="window.__balsonsOpenSign && window.__balsonsOpenSign()">&#9997; Digital Sign-Off Pad</button>
-          <button type="button" class="btn btn-primary" style="background:#0f766e;border-color:#0f766e;" onclick="window.__balsonsOpenBridge && window.__balsonsOpenBridge()">&#128279; Bridge &bull; Expiry Radar &bull; Server Auth</button>
+
+        <div class="adm-portal-grid">
+          <div class="adm-pcard pc-hr">
+            <div>
+              <div class="adm-pcard-top">
+                <div class="adm-pcard-ico">&#128101;</div>
+                <span class="adm-pcard-badge">HR DB &bull; Isolated</span>
+              </div>
+              <h4>HR Manager Portal</h4>
+              <p>Employee registration, Monthly / Daily / Contract sheets, 62&times;96mm ID Cards &amp; Salary Slips.</p>
+            </div>
+            <div>
+              <div class="adm-pcard-meta"><span>Workforce Loaded</span><span class="num" id="adm-lc-hr">0</span></div>
+              <div class="adm-pcard-acts">
+                <a href="./hr.html" class="adm-pbtn-main">Open HR Portal &#8599;</a>
+                <a href="https://drive.google.com/drive/folders/1DKZvEsFb7jUEyeIllbake9PQszGro4Jc" target="_blank" rel="noopener noreferrer" class="adm-pbtn-sub">Vault &#8599;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-pcard pc-gate">
+            <div>
+              <div class="adm-pcard-top">
+                <div class="adm-pcard-ico">&#128682;</div>
+                <span class="adm-pcard-badge">Gate DB &bull; Isolated</span>
+              </div>
+              <h4>Main Gate Portal</h4>
+              <p>Material inward/outward, vehicle &amp; visitor logs, Returnable Challan v4 &amp; gate pass verification.</p>
+            </div>
+            <div>
+              <div class="adm-pcard-meta"><span>Open Challans</span><span class="num" id="adm-lc-gate">0</span></div>
+              <div class="adm-pcard-acts">
+                <a href="./gate.html" class="adm-pbtn-main">Open Main Gate &#8599;</a>
+                <a href="https://drive.google.com/drive/folders/1Xy3SPCOCBI4ETTaWz6WPokow7360hoon" target="_blank" rel="noopener noreferrer" class="adm-pbtn-sub">Vault &#8599;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-pcard pc-store">
+            <div>
+              <div class="adm-pcard-top">
+                <div class="adm-pcard-ico">&#128230;</div>
+                <span class="adm-pcard-badge">Store DB &bull; Isolated</span>
+              </div>
+              <h4>Store Portal v2.0</h4>
+              <p>Full 261-SKU tool inventory, custody loans, HSE gaps, TPI/calibration tracking &amp; QR labels.</p>
+            </div>
+            <div>
+              <div class="adm-pcard-meta"><span>Total Stock Qty</span><span class="num" id="adm-lc-store">0</span></div>
+              <div class="adm-pcard-acts">
+                <a href="./store.html" class="adm-pbtn-main">Open Store v2.0 &#8599;</a>
+                <a href="https://drive.google.com/drive/folders/1Mg-bu4jQPluQyGIuDdmogFmae_bC01Og" target="_blank" rel="noopener noreferrer" class="adm-pbtn-sub">Vault &#8599;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-action-strip">
+          <button type="button" class="adm-act-tile" onclick="window.__balsonsOpen360Dossier && window.__balsonsOpen360Dossier('all')">
+            <span class="ico">&#128269;</span>
+            <span><div class="t1">360&deg; Dossier</div><div class="t2">One-click all records</div></span>
+          </button>
+          <button type="button" class="adm-act-tile" onclick="window.__balsonsOpenQR && window.__balsonsOpenQR()">
+            <span class="ico">&#128247;</span>
+            <span><div class="t1">QR Scanner</div><div class="t2">Emp, Tool &amp; Challan</div></span>
+          </button>
+          <button type="button" class="adm-act-tile" onclick="window.__balsonsOpenCam && window.__balsonsOpenCam()">
+            <span class="ico">&#128248;</span>
+            <span><div class="t1">Cam &rarr; Vault</div><div class="t2">Direct Drive upload</div></span>
+          </button>
+          <button type="button" class="adm-act-tile" onclick="window.__balsonsOpenSign && window.__balsonsOpenSign()">
+            <span class="ico">&#9997;</span>
+            <span><div class="t1">Sign-Off Pad</div><div class="t2">Challan / slip sign</div></span>
+          </button>
+          <button type="button" class="adm-act-tile" onclick="window.__balsonsOpenBridge && window.__balsonsOpenBridge()">
+            <span class="ico">&#128279;</span>
+            <span><div class="t1">Bridge &amp; Auth</div><div class="t2">Radar, backup &amp; sync</div></span>
+          </button>
         </div>
       </div>
+
 
       <div class="card">
         <h3>Database Isolation &amp; Connection Matrix</h3>
@@ -1262,6 +1334,7 @@ window.addEventListener('error', function(e) {
   const NAV_BY_ROLE = {
     admin: [
       { id: 'p-admin-dash', label: 'Command', icon: '&#9881;' },
+      { id: 'p-admin-dossier', label: '360° Dossier', icon: '&#128269;' },
       { id: 'p-admin-sec', label: 'DBs & Security', icon: '&#128274;' },
       { id: 'p-hr', label: 'HR', icon: '&#128101;' },
       { id: 'p-gate-dash', label: 'Main Gate', icon: '&#128682;' },
@@ -1312,6 +1385,7 @@ window.addEventListener('error', function(e) {
     buildNav();
     startIdleTimer();
     if (typeof window.__balsonsMountDock === 'function') window.__balsonsMountDock();
+    if (currentRole === 'admin' && typeof window.__balsonsBuildRefinedAdminNav === 'function') window.__balsonsBuildRefinedAdminNav();
     const tabs = NAV_BY_ROLE[currentRole];
     switchPanel(tabs[0].id);
     renderAll();
@@ -1336,6 +1410,7 @@ window.addEventListener('error', function(e) {
     bn.querySelectorAll('.bnav-btn').forEach(b => b.addEventListener('click', () => switchPanel(b.dataset.p)));
   }
 
+  window.__balsonsSwitchPanel = function(pid) { switchPanel(pid); };
   function switchPanel(panelId) {
     const allowedIds = (NAV_BY_ROLE[currentRole] || []).map(t => t.id);
     if (!allowedIds.includes(panelId)) {
@@ -2269,5 +2344,31 @@ window.addEventListener('error', function(e) {
 
 
 <script src="./balsons-ent-suite.js" data-balsons-module="index" data-balsons-label="Admin"></script>
+<script src="./balsons-admin-dossier.js"></script>
+
+<script id="balsons-v32-launcher-sync">
+(function() {
+  function syncLauncherCounts() {
+    var map = [
+      ['adm-k-emp', 'adm-lc-hr'],
+      ['adm-k-chl', 'adm-lc-gate'],
+      ['adm-k-store', 'adm-lc-store']
+    ];
+    map.forEach(function(pair) {
+      var src = document.getElementById(pair[0]);
+      var dst = document.getElementById(pair[1]);
+      if (src && dst) dst.textContent = src.textContent || '0';
+    });
+  }
+  window.__balsonsSyncLauncherCounts = syncLauncherCounts;
+  window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(syncLauncherCounts, 180);
+    setTimeout(syncLauncherCounts, 600);
+    var btn = document.getElementById('btn-admin-refresh');
+    if (btn) btn.addEventListener('click', function() { setTimeout(syncLauncherCounts, 120); });
+  });
+})();
+</script>
+
 </body>
 </html>
